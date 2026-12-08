@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>渠道交付核对 · 六席订单</title>
+  <link rel="stylesheet" href="/src/channel.css">
+</head>
+<body>
+<main class="channel-layout">
+  <header class="page-head">
+    <h1>渠道交付 · 六席订单核对</h1>
+    <p class="stats">
+      甲、乙、丙各订两席：甲已实际使用两席并持回执 R-014；乙、丙各两席未使用，须等各自本组织确认。
+      ｜ <a href="/">← 返回席位设备管理页</a>
+    </p>
+  </header>
+
+  <section class="toolbar" aria-label="核对范围与刷新控制">
+    <div class="mode-group" role="group" aria-label="核对范围">
+      <button id="mode-one" type="button">只看甲组织</button>
+      <button id="mode-all" type="button">并排核对三家</button>
+    </div>
+    <button id="begin" type="button" class="primary">启动六轮刷新</button>
+    <button id="order-snapshot" type="button">拉取整笔订单快照</button>
+    <label class="fault-field">
+      <input id="fault" type="checkbox">
+      故障注入（组织状态请求返回 500，已送达的失败响应照常计数）
+    </label>
+    <button id="check-yi" type="button">核验乙组织启动</button>
+  </section>
+
+  <section class="run-head">
+    <p id="round" class="round" aria-live="polite">尚未开始</p>
+    <p id="run-status" class="muted"></p>
+  </section>
+
+  <section id="panels" class="panels" aria-label="组织状态面板"></section>
+
+  <section class="card">
+    <h2>启动核验结果（服务端权威判定）</h2>
+    <p id="check-output" class="check-output" role="status" aria-live="polite">未核验。点击各组织面板上的“启动核验”，或使用上方“核验乙组织启动”。</p>
+  </section>
+
+  <section class="card metrics-card">
+    <h2>现场对照指标（Chromium 实际收到的响应）</h2>
+    <div id="metrics" class="metrics"></div>
+    <h3 class="history-title">同一页面历次运行对照</h3>
+    <table class="history">
+      <thead>
+        <tr><th>#</th><th>模式</th><th>组织状态响应</th><th>订单响应</th><th>其中失败</th><th>收到字节</th><th>完成时间</th></tr>
+      </thead>
+      <tbody id="history-body">
+        <tr class="history-empty"><td colspan="7">暂无完成的运行</td></tr>
+      </tbody>
+    </table>
+    <p class="muted small">计数口径：仅统计订单与组织状态数据响应（/data/channel/*.json），
+      含已送达的失败响应；启动核验（/api/start-check）与页面静态资源不计入。</p>
+  </section>
+</main>
+<script type="module" src="/src/channel.js"></script>
+</body>
+</html>

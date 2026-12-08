@@ -1,6 +1,8 @@
 node_modules/
 tests/screenshots/
+tests/screenshots-channel/
 tests/report.json
+tests/channel-report.json
 .git/
 .gitignore
 Dockerfile

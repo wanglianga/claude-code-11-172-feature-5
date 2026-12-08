@@ -6,7 +6,9 @@
   "type": "module",
   "scripts": {
     "start": "node server.js",
-    "test": "node tests/run-browser-tests.cjs"
+    "test": "node tests/run-browser-tests.cjs && node tests/run-channel-tests.cjs",
+    "test:seat": "node tests/run-browser-tests.cjs",
+    "test:channel": "node tests/run-channel-tests.cjs"
   },
   "engines": {
     "node": ">=20"
